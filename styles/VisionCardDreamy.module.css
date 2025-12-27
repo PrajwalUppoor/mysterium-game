@@ -1,0 +1,63 @@
+.visionCard {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 3px solid rgba(255,255,255,0.2);
+    box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+    width: 220px;
+    height: 300px;
+    margin: 10px;
+    animation: ghostlyAppear 1.3s cubic-bezier(0.7, 0.7, 0.2, 1) forwards;
+    background: #23283a;
+  }
+  
+  .visionImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.82) contrast(1.08) saturate(1.15);
+    border-radius: 15px;
+  }
+  
+  .visionGlow {
+    position: absolute;
+    top: -60px; left: -60px; right: -60px; bottom: -60px;
+    background: radial-gradient(circle at 60% 30%, #ffa 0%, #58f 45%, transparent 90%);
+    opacity: 0.14;
+    pointer-events: none;
+  }
+  
+  .mistOverlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: url('/dream-mist.png');
+    mix-blend-mode: lighten;
+    opacity: 0.22;
+    animation: mistDrift 7s linear infinite alternate;
+  }
+  
+  .visionDescCloud {
+    position: absolute; left: 0; bottom: 0; width: 100%;
+    padding: 16px 10px;
+    background: rgba(30,30,50,0.7);
+    backdrop-filter: blur(1px);
+    border-radius: 0 0 16px 16px;
+  }
+  
+  .visionTitle { color: #fffbce; font-weight: bold; font-size: 1.2em; }
+  .visionDesc { color: #dadcf3; font-size: 0.9em; margin-top: 2px; }
+  
+  @keyframes ghostlyAppear {
+    from { opacity: 0; filter: blur(12px) grayscale(1) scale(1.15); }
+    to   { opacity: 1; filter: none; }
+  }
+  @keyframes mistDrift {
+    from { background-position: 0% 0%; }
+    to   { background-position: 100% 20%; }
+  }
+  
+  .visionCard.location { box-shadow: 0 0 25px #87bbfa77; border-color: #a3d1fd; }
+  .visionCard.character { box-shadow: 0 0 25px #fdc38777; border-color: #eec46b; }
+  .visionCard.object { box-shadow: 0 0 25px #f38a9877; border-color: #ffbfbd; }
+  .visionCard.dream { box-shadow: 0 0 35px #c4abf777; border-color: #decafd; }

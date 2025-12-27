@@ -1,0 +1,467 @@
+.container {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.loading,
+.error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.loading {
+  gap: 20px;
+}
+
+.loading > div:first-child {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.loading > div:last-child {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.error h2 {
+  margin-bottom: 10px;
+}
+
+.gameHeader {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gameCode {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #667eea;
+  letter-spacing: 3px;
+}
+
+.playersList {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.playerBadge {
+  background: #f0f0f0;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.playerBadge.ghost {
+  background: #667eea;
+  color: white;
+}
+
+.playerBadge.psychic {
+  background: #764ba2;
+  color: white;
+}
+
+.gameBoard {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.section {
+  margin-bottom: 30px;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.card {
+  aspect-ratio: 1;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: white;
+  padding: 10px;
+}
+
+.card:hover {
+  border-color: #667eea;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.card.selected {
+  border-color: #667eea;
+  background: #f0f4ff;
+}
+
+.cardImage {
+  font-size: 3rem;
+  margin-bottom: 5px;
+}
+
+.cardName {
+  font-size: 0.9rem;
+  text-align: center;
+  color: #333;
+}
+
+.button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 20px;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.visionCards {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.visionCard {
+  width: 100px;
+  height: 100px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: white;
+}
+
+.guessSection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.guessGroup {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.guessGroupTitle {
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #667eea;
+}
+
+.guessOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guessOption {
+  padding: 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+}
+
+.guessOption:hover {
+  border-color: #667eea;
+  background: #f0f4ff;
+}
+
+.guessOption.selected {
+  border-color: #667eea;
+  background: #667eea;
+  color: white;
+}
+
+/* Win Screen Styles */
+.winScreen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.winContent {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.winAnimation {
+  animation: celebrate 1s ease-in-out;
+}
+
+@keyframes celebrate {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.winTitle {
+  font-size: 2.5rem;
+  color: #667eea;
+  margin-bottom: 10px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.winSubtitle {
+  font-size: 1.3rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.loseTitle {
+  font-size: 2.5rem;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+.loseSubtitle {
+  font-size: 1.3rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.solutionReveal {
+  margin: 30px 0;
+  padding: 20px;
+  background: #f0f4ff;
+  border-radius: 10px;
+}
+
+.solutionReveal h2 {
+  color: #667eea;
+  margin-bottom: 15px;
+}
+
+.solutionCard {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.solutionCard p {
+  margin: 10px 0;
+  font-size: 1.1rem;
+}
+
+.playersResults {
+  margin-top: 30px;
+  text-align: left;
+}
+
+.playersResults h3 {
+  color: #667eea;
+  margin-bottom: 15px;
+}
+
+.playerResult {
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+.playerResult.correct {
+  background: #d4edda;
+  border-left: 4px solid #28a745;
+}
+
+.playerResult.incorrect {
+  background: #f8d7da;
+  border-left: 4px solid #dc3545;
+}
+
+.correctBadge {
+  margin-left: 10px;
+  color: #28a745;
+  font-weight: bold;
+}
+
+.guessDisplay {
+  margin-bottom: 15px;
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  border-left: 4px solid #e0e0e0;
+}
+
+.guessDisplay.correctGuess {
+  background: #d4edda;
+  border-left-color: #28a745;
+}
+
+.guessDisplay p.correct {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.correctMessage {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border: 2px solid #28a745;
+  animation: celebrate 1s ease-in-out;
+}
+
+.correctMessage h3 {
+  color: #155724;
+  margin: 0;
+}
+
+.waitingMessage {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.loadingSpinner {
+  font-size: 3rem;
+  margin-top: 20px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+
+  .gameHeader {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .gameCode {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+  }
+
+  .gameBoard {
+    padding: 20px;
+  }
+
+  .sectionTitle {
+    font-size: 1.2rem;
+  }
+
+  .cardsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+  }
+
+  .guessSection {
+    grid-template-columns: 1fr;
+  }
+
+  .winContent {
+    padding: 25px;
+  }
+
+  .winTitle {
+    font-size: 2rem;
+  }
+
+  .winSubtitle {
+    font-size: 1.1rem;
+  }
+
+  .visionCards {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .gameCode {
+    font-size: 1rem;
+  }
+
+  .cardsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+
+  .winTitle {
+    font-size: 1.5rem;
+  }
+
+  .button {
+    width: 100%;
+    padding: 15px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
